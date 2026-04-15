@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Tareas</title>
+  <style>
+  
+    body { 
+      font-family: sans-serif; 
+      background-color: #fdf2f8; /* fondo */
+      display: flex; 
+      justify-content: center; /* centrar horizontalmente */
+    }
+    .contenedor { 
+      background: white; /* fondo blanco para el cuadro */
+      padding: 20px; /* espacio dentro del cuadro */
+      width: 300px; /* ancho fijo */
+      text-align: center; /* centrar texto */
+    }
+    /* Estilo para tachar */
+    .completada { 
+      text-decoration: line-through; /* tachado */
+      color: rgb(206, 108, 162); 
+    }
+    li { 
+      margin-top: 10px; /* espacio entre tareas */
+      display: flex; 
+      justify-content: space-between; 
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>Tareas 🌹</h1>
+    <input type="text" id="inputTarea">
+    <button id="agregar">Añadir</button>
+    <ul id="listaTareas"></ul>
+  </div>
+
+  <script>
+    // 2. LÓGICA (EL CEREBRO)
+    const entrada = document.getElementById("inputTarea");
+    const boton = document.getElementById("agregar");
+    const lista = document.getElementById("listaTareas");
+
+    boton.addEventListener("click", function() {
+      // Si está vacío, avisar (BOM)
+      if (entrada.value === "") {
+        alert("Escribe algo❕");
+        return;
+      }
+
+      // Crear el renglón (DOM)
+      const li = document.createElement("li");
+      
+      // Crear el texto y el botón de borrar
+      li.innerHTML = `
+        <span class="texto">${entrada.value}</span>
+        <button class="borrar">X</button>
+      `;
+
+      // Evento para tachar
+      li.querySelector(".texto").addEventListener("click", function() {
+        this.classList.toggle("completada");
+      });
+
+      // --- CAMBIO AQUÍ: Se agregó el punto "." antes de borrar ---
+      li.querySelector(".borrar").addEventListener("click", function() {
+        li.remove();
+      });
+
+      lista.appendChild(li); // Ponerlo en la lista
+      entrada.value = "";    // Limpiar cajita
+    });
+  </script>
+
+</body>
+</html>
